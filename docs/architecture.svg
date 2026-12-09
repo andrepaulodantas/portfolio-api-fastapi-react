@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="300" viewBox="0 0 960 300" role="img" aria-labelledby="title desc">
+  <title id="title">Arca architecture</title>
+  <desc id="desc">Browser calls Next.js, which calls the FastAPI API. The API checks JWT and stores data in SQLite. Alembic is an optional migration path.</desc>
+  <rect width="960" height="300" rx="18" fill="#f3efe6"/>
+  <text x="32" y="42" fill="#1a1814" font-family="Georgia, serif" font-size="22">Arca</text>
+  <text x="92" y="42" fill="#6d675e" font-family="Segoe UI, sans-serif" font-size="14">estoque e tarefas / inventory and tasks</text>
+
+  <g font-family="Segoe UI, sans-serif" font-size="14" fill="#1a1814">
+    <rect x="32" y="84" width="170" height="92" rx="12" fill="#fffcf7" stroke="#ddd4c4"/>
+    <text x="52" y="120" font-weight="600">Navegador</text>
+    <text x="52" y="142" fill="#6d675e">Browser</text>
+
+    <rect x="274" y="84" width="180" height="92" rx="12" fill="#fffcf7" stroke="#ddd4c4"/>
+    <text x="294" y="120" font-weight="600">Next.js</text>
+    <text x="294" y="142" fill="#6d675e">React, TypeScript</text>
+
+    <rect x="526" y="78" width="190" height="104" rx="12" fill="#1f4d3a"/>
+    <text x="546" y="118" fill="#f3efe6" font-weight="600">FastAPI</text>
+    <text x="546" y="140" fill="#e6dfd0">JWT · REST · /docs</text>
+
+    <rect x="786" y="84" width="142" height="92" rx="12" fill="#fffcf7" stroke="#ddd4c4"/>
+    <text x="806" y="120" font-weight="600">SQLite</text>
+    <text x="806" y="142" fill="#6d675e">SQLModel</text>
+  </g>
+
+  <g stroke="#1f4d3a" stroke-width="2" fill="none">
+    <path d="M202 130 H274" />
+    <path d="M454 130 H526" />
+    <path d="M716 130 H786" />
+    <path d="M268 130 l-8 -5 v10 z" fill="#1f4d3a" stroke="none"/>
+    <path d="M520 130 l-8 -5 v10 z" fill="#1f4d3a" stroke="none"/>
+    <path d="M780 130 l-8 -5 v10 z" fill="#1f4d3a" stroke="none"/>
+  </g>
+
+  <rect x="526" y="214" width="250" height="52" rx="12" fill="#fffcf7" stroke="#ddd4c4"/>
+  <text x="546" y="236" fill="#1a1814" font-family="Segoe UI, sans-serif" font-size="14" font-weight="600">Alembic</text>
+  <text x="546" y="254" fill="#6d675e" font-family="Segoe UI, sans-serif" font-size="13">opcional / optional</text>
+  <path d="M620 182 V214" stroke="#8d6b2f" stroke-width="2" stroke-dasharray="4 4"/>
+</svg>

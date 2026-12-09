@@ -1,0 +1,28 @@
+services:
+  api:
+    build:
+      context: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:////data/arca.db
+      JWT_SECRET: dev-only-change-this-secret-key!!
+      JWT_ALGORITHM: HS256
+      JWT_EXPIRE_MINUTES: "720"
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+      SEED_ON_STARTUP: "true"
+    volumes:
+      - arca-data:/data
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  arca-data:
