@@ -1,6 +1,7 @@
 # Arca
 
-Controle de estoque e tarefas para um laboratório. Inventory and task control for a lab.
+Inventory and task control for a lab.
+Controle de estoque e tarefas para um laboratório.
 
 ## English
 
