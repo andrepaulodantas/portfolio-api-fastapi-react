@@ -2,6 +2,8 @@
 
 from pathlib import Path
 
+from app.seed import demo_login
+
 
 def test_summary_counts(client, auth_header):
     client.post(
@@ -77,7 +79,7 @@ def test_seed_login(tmp_path, monkeypatch):
     with TestClient(create_app()) as client:
         response = client.post(
             "/api/auth/login",
-            json={"email": "demo@arca.local", "password": "arca-demo"},
+            json={"email": "demo@arca.local", "password": demo_login()},
         )
         assert response.status_code == 200
         token = response.json()["access_token"]
@@ -89,7 +91,7 @@ def test_seed_login(tmp_path, monkeypatch):
     with TestClient(create_app()) as client:
         again = client.post(
             "/api/auth/login",
-            json={"email": "demo@arca.local", "password": "arca-demo"},
+            json={"email": "demo@arca.local", "password": demo_login()},
         )
         assert again.status_code == 200
         items = client.get(
@@ -128,7 +130,7 @@ def test_alembic_upgrade_then_seed(tmp_path, monkeypatch):
     with TestClient(create_app()) as client:
         response = client.post(
             "/api/auth/login",
-            json={"email": "demo@arca.local", "password": "arca-demo"},
+            json={"email": "demo@arca.local", "password": demo_login()},
         )
         assert response.status_code == 200, response.text
         token = response.json()["access_token"]

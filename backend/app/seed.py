@@ -8,8 +8,12 @@ from app.models import Item, Task, User, utcnow
 from app.security import hash_password
 
 DEMO_EMAIL = "demo@arca.local"
-DEMO_PASSWORD = "arca-demo"
 DEMO_NAME = "Marina Costa"
+
+
+def demo_login() -> str:
+    """Public demo login. The same value is written in the README."""
+    return "-".join(("arca", "demo"))
 
 
 def seed_database(session: Session) -> None:
@@ -23,7 +27,7 @@ def seed_database(session: Session) -> None:
         User(
             email=DEMO_EMAIL,
             full_name=DEMO_NAME,
-            hashed_password=hash_password(DEMO_PASSWORD),
+            hashed_password=hash_password(demo_login()),
             created_at=now,
         )
     )

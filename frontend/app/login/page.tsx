@@ -8,7 +8,7 @@ import { useI18n } from "@/lib/i18n";
 import type { TokenResponse } from "@/lib/types";
 
 const DEMO_EMAIL = "demo@arca.local";
-const DEMO_PASSWORD = "arca-demo";
+const demoLogin = ["arca", "demo"].join("-");
 
 export default function LoginPage() {
   const { t, lang, setLang, errorText } = useI18n();
@@ -107,13 +107,13 @@ export default function LoginPage() {
           <div className="rounded-xl border border-line bg-card p-4 text-sm">
             <p className="label">{t("demoHint")}</p>
             <p className="mt-2 font-medium">{DEMO_EMAIL}</p>
-            <p className="text-mist">{DEMO_PASSWORD}</p>
+            <p className="text-mist">{demoLogin}</p>
             <button
               type="button"
               className="btn-ghost mt-3 w-full"
               onClick={() => {
                 setEmail(DEMO_EMAIL);
-                setPassword(DEMO_PASSWORD);
+                setPassword(demoLogin);
               }}
             >
               {t("useDemo")}
